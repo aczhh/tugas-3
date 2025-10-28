@@ -1,7 +1,8 @@
 /**
  * Kelas PenghitungBiayaParkir bertugas menentukan total biaya berdasarkan
- * jenis kendaraan dan lama parkir. Kelas ini juga menyimpan konstanta tarif dasar.
- * */
+ * jenis kendaraan dan lama parkir. Kelas ini juga menyimpan konstanta tarif dasar
+ * serta menghitung diskon bagi pengguna yang merupakan member.
+ */
 public class PenghitungBiayaParkir extends TarifKendaraan {
 
     /** Tarif dasar untuk mobil */
@@ -25,22 +26,36 @@ public class PenghitungBiayaParkir extends TarifKendaraan {
     /** Tarif tambahan setelah 5 jam untuk mobil */
     public static final int tarifTambahanSetelaLimaJamMobil = 2000;
 
+    /** Persentase diskon untuk member (10%) */
+    public static final double diskonMember = 0.10;
+
     /**
-     * Menghitung total biaya parkir berdasarkan jenis kendaraan.
+     * Menghitung total biaya parkir berdasarkan jenis kendaraan dan status member.
      *
      * @param jenis Jenis kendaraan (mobil/motor)
      * @param lamaParkir Lama parkir dalam jam
-     * @return Total biaya parkir
+     * @param isMember Status apakah pengguna adalah member (true/false)
+     * @return Total biaya parkir akhir setelah diskon (jika ada)
      */
-    public static int hitung(String jenis, int lamaParkir) {
+    public static double hitung(String jenis, int lamaParkir, boolean isMember) {
         int totalBayar = 0;
+
+        // Hitung tarif dasar berdasarkan jenis kendaraan
         if (jenis.equalsIgnoreCase("mobil")) {
             totalBayar = hitungTarifMobil(lamaParkir);
         } else if (jenis.equalsIgnoreCase("motor")) {
             totalBayar = hitungTarifMotor(lamaParkir);
         } else {
             System.out.println("Jenis kendaraan tidak dikenal!");
+            return 0;
         }
-        return totalBayar;
+
+        // Terapkan diskon jika pengguna adalah member
+        double totalAkhir = totalBayar;
+        if (isMember) {
+            totalAkhir -= totalBayar * diskonMember;
+        }
+
+        return totalAkhir;
     }
 }
